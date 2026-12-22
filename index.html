@@ -2,211 +2,540 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>1-on-1 Voice Call & Stereo Recorder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Biswas Tech — 1-on-1 Voice Studio</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg-deep: #060d1f;
+      --bg-card: #0c1733;
+      --bg-input: #081126;
+      --border: #1e325c;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --gold: #facc15;
       --danger: #ef4444;
-      --success: #22c55e;
-      --border: #334155;
+      --success: #10b981;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
       min-height: 100vh;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(250, 204, 21, 0.08), transparent 35%),
+        var(--bg-deep);
       color: var(--text);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
-    .card {
+
+    .app-shell {
       width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      max-width: 460px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; margin-top: 12px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.95rem;
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
     }
-    button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button:hover { background: var(--accent-hover); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-secondary { background: #334155; margin-top: 10px; }
-    .btn-secondary:hover { background: #475569; }
-    .btn-danger { background: var(--danger); }
-    .btn-danger:hover { background: #dc2626; }
-    .btn-success { background: var(--success); color: #052e16; }
-    .btn-success:hover { background: #16a34a; color: #fff; }
-    .hidden { display: none !important; }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: #334155;
-      color: #e2e8f0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(6, 182, 212, 0.15);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
       margin-bottom: 12px;
     }
-    .badge.live { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .badge.rec { background: rgba(239,68,68,0.2); color: #f87171; }
+
+    .badge.live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge.rec {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-glow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    }
+
+    .btn-rec {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #060d1f;
+      margin-top: 12px;
+    }
+
     .invite-box {
       display: flex;
       gap: 8px;
       margin-top: 10px;
     }
-    .invite-box input { flex: 1; font-size: 0.85rem; }
-    .invite-box button { width: auto; margin-top: 0; white-space: nowrap; padding: 10px 14px; }
-    .timer {
-      font-size: 2.2rem;
-      font-weight: 700;
+
+    .invite-box input {
+      flex: 1;
+      font-size: 0.82rem;
+    }
+
+    .invite-box button {
+      width: auto;
+      margin-top: 0;
+      padding: 10px 14px;
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
+    .timer-box {
       text-align: center;
-      margin: 14px 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .meter-wrap {
-      background: #0f172a;
+      padding: 16px 0 12px;
+      margin: 8px 0 14px;
+      border-radius: 14px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 14px;
-      overflow: hidden;
-      margin: 8px 0 16px;
     }
+
+    .timer-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timer {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .meter-wrap {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 11px;
+      overflow: hidden;
+      margin: 6px 0 14px;
+    }
+
     .meter-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--danger));
       transition: width 0.08s linear;
     }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .row-btns button {
+      margin-top: 0;
+    }
+
     .status-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #0f172a;
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
-      word-break: break-word;
+      line-height: 1.45;
     }
-    .error-box {
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Full-Screen Upload Animation Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 31, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .upload-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 24px;
       text-align: center;
-      padding: 20px 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .error-box h2 { color: #f87171; margin-bottom: 8px; }
-    .row-btns { display: flex; gap: 10px; margin-top: 12px; }
-    .row-btns button { margin-top: 0; }
+
+    .spinner-ring {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 4px solid rgba(6, 182, 212, 0.18);
+      border-top-color: var(--cyan);
+      border-right-color: var(--gold);
+      animation: spin 0.95s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0 12px;
+    }
+
+    .progress-bar-indeterminate {
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 999px;
+      animation: slide 1.3s ease-in-out infinite;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .keep-on-note {
+      font-size: 0.79rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid var(--success);
+      color: #6ee7b7;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- Loading View -->
-    <div id="view-loading">
-      <h1>Loading...</h1>
-      <p class="sub">Checking room availability.</p>
-    </div>
-
-    <!-- Room Full / Error View -->
-    <div id="view-blocked" class="hidden error-box">
-      <h2>Room Full / Invite Link Expired</h2>
-      <p class="sub" id="blocked-reason">This 1-on-1 room already has 2 participants or has been completed.</p>
-    </div>
-
-    <!-- Host / Guest Entry Form -->
-    <div id="view-form" class="hidden">
-      <span class="badge" id="role-badge">Host Setup</span>
-      <h1 id="form-title">Create a Voice Room</h1>
-      <p class="sub" id="form-sub">Enter your details to generate a private 1-on-1 invite link.</p>
-
-      <form id="meta-form">
-        <label for="user-name">Full Name</label>
-        <input id="user-name" type="text" required placeholder="e.g., Arjun Sen" />
-
-        <label for="user-age">Age</label>
-        <input id="user-age" type="number" min="1" max="120" required placeholder="e.g., 26" />
-
-        <label for="user-gender">Gender</label>
-        <select id="user-gender" required>
-          <option value="">Select...</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Non-binary">Non-binary</option>
-          <option value="Prefer not to say">Prefer not to say</option>
-        </select>
-
-        <label for="user-language">Primary Language</label>
-        <input id="user-language" type="text" required placeholder="e.g., Bengali, Hindi, English" />
-
-        <button type="submit" id="submit-btn">Create Room & Get Invite Link</button>
-      </form>
-    </div>
-
-    <!-- Host Waiting & Invite Link View -->
-    <div id="view-waiting" class="hidden">
-      <span class="badge">Room Waiting</span>
-      <h1>Share Invite Link</h1>
-      <p class="sub">Room ID: <strong id="display-room-id"></strong>. Waiting for 1 guest to join (2 people max).</p>
-
-      <div class="invite-box">
-        <input id="invite-link-input" type="text" readonly />
-        <button type="button" id="copy-btn">Copy Invite Link</button>
+  <div class="app-shell">
+    <div class="brand-bar">
+      <div class="brand-name">
+        <span class="brand-dot"></span>
+        Biswas Tech Voice Studio
       </div>
-      <div class="status-msg" id="waiting-status">Initializing microphone & PeerJS room...</div>
+      <div class="brand-tag">1-on-1 Stereo</div>
     </div>
 
-    <!-- Live Call & Stereo Recording View -->
-    <div id="view-call" class="hidden">
-      <span class="badge live" id="call-badge">Connected</span>
-      <h1 id="call-title">1-on-1 Voice Call</h1>
-      <p class="sub" id="call-sub">Stereo recording: Mic (Left) + Remote Audio (Right) at 96 kbps</p>
-
-      <div class="timer" id="call-timer">00:00</div>
-
-      <label>Your Microphone Level</label>
-      <div class="meter-wrap">
-        <div class="meter-fill" id="mic-meter"></div>
+    <div class="card">
+      <!-- Loading View -->
+      <div id="view-loading" style="text-align:center; padding: 20px 0;">
+        <div class="spinner-ring" style="width:46px; height:46px; margin-bottom:14px;"></div>
+        <h1 style="font-size:1.15rem;">Checking Room...</h1>
+        <p class="sub" style="margin-bottom:0;">Please wait a moment.</p>
       </div>
 
-      <div class="row-btns">
-        <button type="button" id="start-rec-btn" class="btn-success">Start Recording</button>
-        <button type="button" id="stop-rec-btn" class="btn-danger" disabled>Stop Recording</button>
+      <!-- Room Full / Blocked View -->
+      <div id="view-blocked" class="hidden" style="text-align:center;">
+        <span class="badge rec">Access Closed</span>
+        <h1>Room Full / Link Expired</h1>
+        <p class="sub" id="blocked-reason">This private room already has 2 participants or has been completed.</p>
+        <button type="button" class="btn-primary" onclick="goHome()">Back to Home</button>
       </div>
-      <button type="button" id="end-call-btn" class="btn-secondary">End Call & Save</button>
-      <button type="button" id="download-btn" class="btn-secondary hidden">Download Stereo Backup</button>
 
-      <div class="status-msg" id="call-status">Both participants connected. Click Start Recording when ready.</div>
-      <audio id="remote-audio" autoplay></audio>
+      <!-- Host / Guest Form View -->
+      <div id="view-form" class="hidden">
+        <span class="badge" id="role-badge">Host Setup</span>
+        <h1 id="form-title">Create a Voice Room</h1>
+        <p class="sub" id="form-sub">Enter your details to generate a private 1-on-1 invite link.</p>
+
+        <form id="meta-form">
+          <label for="user-name">Full Name</label>
+          <input id="user-name" type="text" required placeholder="Enter your full name" />
+
+          <div class="grid-2">
+            <div>
+              <label for="user-age">Age</label>
+              <input id="user-age" type="number" min="1" max="120" required placeholder="e.g. 26" />
+            </div>
+            <div>
+              <label for="user-gender">Gender</label>
+              <select id="user-gender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="user-language">Primary Language</label>
+          <input id="user-language" type="text" required placeholder="e.g. Bengali, Hindi, English" />
+
+          <button type="submit" id="submit-btn" class="btn-primary">Create Room & Get Invite Link</button>
+        </form>
+      </div>
+
+      <!-- Host Waiting View -->
+      <div id="view-waiting" class="hidden">
+        <span class="badge"><span class="pulse-dot"></span> Waiting for Guest</span>
+        <h1>Share Invite Link</h1>
+        <p class="sub">Room ID: <strong id="display-room-id" style="color:var(--gold);"></strong>. Share this link with 1 guest to start the call.</p>
+
+        <div class="invite-box">
+          <input id="invite-link-input" type="text" readonly />
+          <button type="button" id="copy-btn" class="btn-primary">Copy Link</button>
+        </div>
+
+        <div class="status-msg" id="waiting-status">Preparing your private audio room...</div>
+        <button type="button" class="btn-outline" onclick="goHome()">Cancel & Back to Home</button>
+      </div>
+
+      <!-- Live Call View -->
+      <div id="view-call" class="hidden">
+        <span class="badge live" id="call-badge"><span class="pulse-dot"></span> Connected</span>
+        <h1>1-on-1 Voice Call</h1>
+        <p class="sub">Stereo capture: Your Mic (Left) + Caller Audio (Right)</p>
+
+        <div class="timer-box">
+          <div class="timer-label" id="timer-label">Recording Timer (Ready)</div>
+          <div class="timer" id="call-timer">00:00</div>
+        </div>
+
+        <label>Your Microphone Level</label>
+        <div class="meter-wrap">
+          <div class="meter-fill" id="mic-meter"></div>
+        </div>
+
+        <div class="row-btns">
+          <button type="button" id="start-rec-btn" class="btn-rec">Start Recording</button>
+          <button type="button" id="stop-rec-btn" class="btn-stop" disabled>Stop Recording</button>
+        </div>
+
+        <button type="button" id="end-call-btn" class="btn-outline">End Call & Save</button>
+
+        <div class="status-msg" id="call-status">Connected! The timer will start as soon as you press Start Recording.</div>
+        <audio id="remote-audio" autoplay playsinline></audio>
+      </div>
+
+      <!-- Call Completed / Summary View -->
+      <div id="view-done" class="hidden" style="text-align:center;">
+        <div class="success-icon" id="done-icon">&#10003;</div>
+        <h1 id="done-title">Recording Saved!</h1>
+        <p class="sub" id="done-sub">Your audio recording has been uploaded successfully.</p>
+
+        <button type="button" id="download-btn" class="btn-gold hidden">Download Stereo Backup</button>
+        <button type="button" class="btn-primary" onclick="goHome()">Back to Home / New Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Upload Animation Overlay -->
+  <div id="upload-overlay" class="overlay hidden">
+    <div class="upload-card">
+      <div class="spinner-ring"></div>
+      <h1 style="font-size:1.3rem; margin-bottom:6px;">Uploading Recording...</h1>
+      <p class="sub" style="margin-bottom:0;">Please wait while we securely save your stereo audio.</p>
+      <div class="progress-bar-track">
+        <div class="progress-bar-indeterminate"></div>
+      </div>
+      <div class="keep-on-note">Please keep this screen open until finished</div>
     </div>
   </div>
 
@@ -239,9 +568,29 @@
     let meterRaf = null;
 
     function showView(id) {
-      ['view-loading', 'view-blocked', 'view-form', 'view-waiting', 'view-call'].forEach(v => {
+      ['view-loading', 'view-blocked', 'view-form', 'view-waiting', 'view-call', 'view-done'].forEach(v => {
         document.getElementById(v).classList.toggle('hidden', v !== id);
       });
+    }
+
+    function setUploadOverlay(visible) {
+      document.getElementById('upload-overlay').classList.toggle('hidden', !visible);
+    }
+
+    function cleanupMedia() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
+      if (mediaCall) { try { mediaCall.close(); } catch (e) {} mediaCall = null; }
+      if (dataConn) { try { dataConn.close(); } catch (e) {} dataConn = null; }
+      if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      if (audioCtx && audioCtx.state !== 'closed') { audioCtx.close().catch(() => {}); }
+      if (recAudioCtx && recAudioCtx.state !== 'closed') { recAudioCtx.close().catch(() => {}); }
+    }
+
+    function goHome() {
+      cleanupMedia();
+      window.location.href = window.location.origin + window.location.pathname;
     }
 
     async function apiPost(payload) {
@@ -272,13 +621,13 @@
             return;
           }
           document.getElementById('role-badge').textContent = 'Guest Join';
-          document.getElementById('form-title').textContent = 'Join Voice Room ' + currentRoomId;
+          document.getElementById('form-title').textContent = 'Join Voice Room';
           document.getElementById('form-sub').textContent =
-            'Joining ' + (res.hostName || 'Host') + '. Enter your details to connect.';
+            'Joining ' + (res.hostName || 'Host') + ' (' + currentRoomId + '). Enter your details below.';
           document.getElementById('submit-btn').textContent = 'Join & Connect Audio Call';
           showView('view-form');
         } catch (err) {
-          document.getElementById('blocked-reason').textContent = 'Could not verify room status: ' + err.message;
+          document.getElementById('blocked-reason').textContent = 'Unable to verify room availability.';
           showView('view-blocked');
         }
       } else {
@@ -299,7 +648,13 @@
       };
 
       try {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        });
       } catch (err) {
         alert('Microphone error: ' + err.name + ' - ' + err.message);
         btn.disabled = false;
@@ -336,7 +691,7 @@
             return;
           }
           showView('view-call');
-          document.getElementById('call-status').textContent = 'Connecting to Host...';
+          document.getElementById('call-status').textContent = 'Connecting audio with host...';
           startGuestPeer();
         } catch (err) {
           alert('Error joining room: ' + err.message);
@@ -352,7 +707,7 @@
       navigator.clipboard.writeText(input.value).then(() => {
         const btn = document.getElementById('copy-btn');
         btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy Invite Link'; }, 2000);
+        setTimeout(() => { btn.textContent = 'Copy Link'; }, 2000);
       });
     });
 
@@ -360,7 +715,7 @@
       peer = new Peer(hostPeerId(currentRoomId));
       peer.on('open', () => {
         document.getElementById('waiting-status').textContent =
-          'Room ready! Waiting for Guest to open the Invite Link...';
+          'Room is live! Waiting for your guest to join.';
       });
       peer.on('connection', conn => {
         dataConn = conn;
@@ -369,13 +724,11 @@
       peer.on('call', call => {
         mediaCall = call;
         call.answer(localStream);
-        call.on('stream', remoteStream => {
-          onCallConnected(remoteStream);
-        });
-        call.on('close', handleCallEnded);
+        call.on('stream', remoteStream => onCallConnected(remoteStream));
+        call.on('close', () => handleCallEnded(false));
       });
       peer.on('error', err => {
-        document.getElementById('waiting-status').textContent = 'PeerJS error: ' + err.message;
+        document.getElementById('waiting-status').textContent = 'Connection error: ' + err.message;
       });
     }
 
@@ -387,10 +740,8 @@
         setupDataChannel(dataConn);
 
         mediaCall = peer.call(targetId, localStream);
-        mediaCall.on('stream', remoteStream => {
-          onCallConnected(remoteStream);
-        });
-        mediaCall.on('close', handleCallEnded);
+        mediaCall.on('stream', remoteStream => onCallConnected(remoteStream));
+        mediaCall.on('close', () => handleCallEnded(false));
       });
       peer.on('error', err => {
         document.getElementById('call-status').textContent = 'Connection error: ' + err.message;
@@ -405,7 +756,7 @@
         } else if (msg.type === 'STOP_REC' && isRecording) {
           stopLocalRecording(false);
         } else if (msg.type === 'END_CALL') {
-          handleCallEnded();
+          handleCallEnded(false);
         }
       });
     }
@@ -416,14 +767,17 @@
       const remoteAudio = document.getElementById('remote-audio');
       remoteAudio.srcObject = remoteStream;
       startMicMeter(localStream);
-      startTimer();
+      document.getElementById('call-timer').textContent = '00:00';
+      document.getElementById('timer-label').textContent = 'Recording Timer (Ready)';
       document.getElementById('call-status').textContent =
-        'Both Host and Guest connected! Click Start Recording for stereo (Mic = L, Remote = R).';
+        'Both callers connected. Timer starts when you click Start Recording.';
     }
 
-    function startTimer() {
+    function startRecordingTimer() {
       if (timerInterval) clearInterval(timerInterval);
       secondsElapsed = 0;
+      document.getElementById('timer-label').textContent = 'Recording Duration';
+      document.getElementById('call-timer').textContent = '00:00';
       timerInterval = setInterval(() => {
         secondsElapsed++;
         const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
@@ -442,6 +796,7 @@
         const dataArray = new Uint8Array(analyser.frequencyBinCount);
 
         function tick() {
+          if (!analyser) return;
           analyser.getByteFrequencyData(dataArray);
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
@@ -454,7 +809,6 @@
       } catch (e) {}
     }
 
-    // Mix local mic (Left) and remote browser audio (Right) into a 2-channel stereo stream
     function createStereoStream(micStream, remoteStream) {
       recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const dest = recAudioCtx.createMediaStreamDestination();
@@ -466,7 +820,7 @@
       const remoteSource = recAudioCtx.createMediaStreamSource(remoteStream);
 
       micSource.connect(merger, 0, 0);    // Left channel: local mic
-      remoteSource.connect(merger, 0, 1); // Right channel: remote browser audio
+      remoteSource.connect(merger, 0, 1); // Right channel: remote caller
 
       merger.connect(dest);
       return dest.stream;
@@ -475,10 +829,7 @@
     document.getElementById('start-rec-btn').addEventListener('click', () => startLocalRecording(true));
     document.getElementById('stop-rec-btn').addEventListener('click', () => stopLocalRecording(true));
     document.getElementById('end-call-btn').addEventListener('click', () => {
-      if (dataConn && dataConn.open) {
-        dataConn.send({ type: 'END_CALL' });
-      }
-      handleCallEnded();
+      handleCallEnded(true);
     });
 
     document.getElementById('download-btn').addEventListener('click', () => {
@@ -518,13 +869,15 @@
       mediaRecorder.start();
 
       isRecording = true;
+      startRecordingTimer();
       document.getElementById('start-rec-btn').disabled = true;
       document.getElementById('stop-rec-btn').disabled = false;
+
       const badge = document.getElementById('call-badge');
-      badge.textContent = 'Recording Stereo';
+      badge.innerHTML = '<span class="pulse-dot"></span> Recording';
       badge.className = 'badge rec';
       document.getElementById('call-status').textContent =
-        'Recording stereo ' + role + ' file (Mic = Left, Remote Audio = Right)...';
+        'Recording in progress. Press Stop Recording when finished.';
 
       if (broadcast && dataConn && dataConn.open) {
         dataConn.send({ type: 'START_REC' });
@@ -534,21 +887,25 @@
     function stopLocalRecording(broadcast) {
       if (!isRecording || !mediaRecorder) return;
       isRecording = false;
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       document.getElementById('start-rec-btn').disabled = true;
       document.getElementById('stop-rec-btn').disabled = true;
-      document.getElementById('call-status').textContent = 'Stopping stereo recording & uploading to Google Drive...';
 
       if (broadcast && dataConn && dataConn.open) {
         dataConn.send({ type: 'STOP_REC' });
       }
 
+      setUploadOverlay(true);
       if (mediaRecorder.state !== 'inactive') {
         mediaRecorder.stop();
       }
     }
 
     function uploadLocalAudio() {
-      if (hasUploaded || recordedChunks.length === 0) return;
+      if (hasUploaded || recordedChunks.length === 0) {
+        setUploadOverlay(false);
+        return;
+      }
       hasUploaded = true;
 
       const mimeType = mediaRecorder.mimeType || 'audio/webm';
@@ -567,32 +924,46 @@
             base64Data: base64Data,
             mimeType: mimeType
           });
+          setUploadOverlay(false);
+          cleanupMedia();
+
           if (res.success) {
-            document.getElementById('call-badge').textContent = 'Saved';
-            document.getElementById('call-badge').className = 'badge live';
-            document.getElementById('call-status').innerHTML =
-              'Uploaded! Your stereo ' + role + ' track is saved in <strong>Voice_Dataset_Recordings</strong> and linked in Google Sheets.';
+            document.getElementById('done-title').textContent = 'Recording Saved!';
+            document.getElementById('done-sub').textContent =
+              'Your stereo recording has been uploaded and saved safely. You can now return home or start a new call.';
           } else {
-            document.getElementById('call-status').textContent =
-              'Upload failed: ' + res.message + ' — use the Download Stereo Backup button above.';
+            document.getElementById('done-title').textContent = 'Upload Issue';
+            document.getElementById('done-sub').textContent =
+              'We could not finish the automatic upload. Please download your stereo backup below.';
           }
+          showView('view-done');
         } catch (err) {
-          document.getElementById('call-status').textContent =
-            'Upload error: ' + err.message + ' — use the Download Stereo Backup button above.';
+          setUploadOverlay(false);
+          cleanupMedia();
+          document.getElementById('done-title').textContent = 'Upload Interrupted';
+          document.getElementById('done-sub').textContent =
+            'A network issue interrupted the upload. Please use the Download Stereo Backup button below.';
+          showView('view-done');
         }
       };
       reader.readAsDataURL(lastAudioBlob);
     }
 
-    function handleCallEnded() {
+    function handleCallEnded(broadcast) {
+      if (broadcast && dataConn && dataConn.open) {
+        dataConn.send({ type: 'END_CALL' });
+      }
       if (isRecording) {
         stopLocalRecording(false);
+        return;
       }
-      if (timerInterval) clearInterval(timerInterval);
-      if (meterRaf) cancelAnimationFrame(meterRaf);
-      if (mediaCall) mediaCall.close();
-      if (localStream) localStream.getTracks().forEach(t => t.stop());
-      document.getElementById('end-call-btn').disabled = true;
+      if (!hasUploaded) {
+        cleanupMedia();
+        document.getElementById('done-title').textContent = 'Call Ended';
+        document.getElementById('done-sub').textContent =
+          'No recording was active for this call. You can return home to start a new session.';
+        showView('view-done');
+      }
     }
   </script>
 </body>
