@@ -43,7 +43,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
     }
 
     .brand-bar {
@@ -85,7 +85,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px 24px;
+      padding: 26px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
@@ -99,6 +99,49 @@
       right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--cyan), var(--gold));
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .user-meta {
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .user-meta strong {
+      color: #fff;
+      display: block;
+    }
+
+    .user-meta span {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .btn-logout {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background: rgba(239, 68, 68, 0.28);
     }
 
     .badge {
@@ -143,7 +186,7 @@
     }
 
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -152,7 +195,7 @@
       color: var(--muted);
       font-size: 0.89rem;
       line-height: 1.45;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     label {
@@ -195,7 +238,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+      transition: transform 0.12s ease, opacity 0.2s ease;
     }
 
     button:active:not(:disabled) {
@@ -210,10 +253,6 @@
     .btn-primary {
       background: linear-gradient(135deg, #06b6d4, #0891b2);
       color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #22d3ee, #06b6d4);
     }
 
     .btn-rec {
@@ -263,10 +302,51 @@
       font-size: 0.84rem;
     }
 
+    .prompt-card {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #ffffff;
+      min-height: 46px;
+    }
+
+    .prompt-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .prompt-nav button {
+      margin-top: 0;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
     .timer-box {
       text-align: center;
-      padding: 16px 0 12px;
-      margin: 8px 0 14px;
+      padding: 14px 0 10px;
+      margin: 8px 0 12px;
       border-radius: 14px;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -277,11 +357,11 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .timer {
-      font-size: 2.6rem;
+      font-size: 2.3rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
@@ -291,9 +371,9 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 999px;
-      height: 11px;
+      height: 10px;
       overflow: hidden;
-      margin: 6px 0 14px;
+      margin: 6px 0 12px;
     }
 
     .meter-fill {
@@ -315,21 +395,20 @@
     }
 
     .status-msg {
-      margin-top: 14px;
-      padding: 11px 13px;
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Full-Screen Upload Animation Overlay */
     .overlay {
       position: fixed;
       inset: 0;
@@ -354,8 +433,8 @@
     }
 
     .spinner-ring {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       margin: 0 auto 20px;
       border-radius: 50%;
       border: 4px solid rgba(6, 182, 212, 0.18);
@@ -423,11 +502,20 @@
     </div>
 
     <div class="card">
+      <!-- Saved User Header (shown when logged in) -->
+      <div id="user-bar" class="user-bar hidden">
+        <div class="user-meta">
+          <strong id="ub-name"></strong>
+          <span id="ub-details"></span>
+        </div>
+        <button type="button" class="btn-logout" onclick="logoutUser()">Log Out</button>
+      </div>
+
       <!-- Loading View -->
       <div id="view-loading" style="text-align:center; padding: 20px 0;">
         <div class="spinner-ring" style="width:46px; height:46px; margin-bottom:14px;"></div>
-        <h1 style="font-size:1.15rem;">Checking Room...</h1>
-        <p class="sub" style="margin-bottom:0;">Please wait a moment.</p>
+        <h1 style="font-size:1.15rem;">Loading...</h1>
+        <p class="sub" style="margin-bottom:0;">Preparing your session.</p>
       </div>
 
       <!-- Room Full / Blocked View -->
@@ -438,13 +526,13 @@
         <button type="button" class="btn-primary" onclick="goHome()">Back to Home</button>
       </div>
 
-      <!-- Host / Guest Form View -->
-      <div id="view-form" class="hidden">
-        <span class="badge" id="role-badge">Host Setup</span>
-        <h1 id="form-title">Create a Voice Room</h1>
-        <p class="sub" id="form-sub">Enter your details to generate a private 1-on-1 invite link.</p>
+      <!-- First-Time Login / Profile Setup View -->
+      <div id="view-login" class="hidden">
+        <span class="badge">First-Time Setup</span>
+        <h1>Save Your Profile</h1>
+        <p class="sub">Enter your details once. They will be saved for future calls on this device.</p>
 
-        <form id="meta-form">
+        <form id="login-form">
           <label for="user-name">Full Name</label>
           <input id="user-name" type="text" required placeholder="Enter your full name" />
 
@@ -468,15 +556,38 @@
           <label for="user-language">Primary Language</label>
           <input id="user-language" type="text" required placeholder="e.g. Bengali, Hindi, English" />
 
-          <button type="submit" id="submit-btn" class="btn-primary">Create Room & Get Invite Link</button>
+          <button type="submit" class="btn-primary">Save Profile & Continue</button>
         </form>
+      </div>
+
+      <!-- Dashboard / Topic Picker View -->
+      <div id="view-dashboard" class="hidden">
+        <span class="badge" id="dash-badge">Host Dashboard</span>
+        <h1 id="dash-title">Start a Conversation</h1>
+        <p class="sub" id="dash-sub">Select a conversation topic below before creating your room.</p>
+
+        <div id="host-topic-group">
+          <label for="topic-select">Choose Conversation Topic</label>
+          <select id="topic-select" required>
+            <option value="">Loading topics...</option>
+          </select>
+        </div>
+
+        <div id="guest-topic-info" class="status-msg hidden" style="margin-top:4px; margin-bottom:12px;">
+          Selected Topic: <strong id="guest-topic-name" style="color:var(--gold);"></strong>
+        </div>
+
+        <button type="button" id="start-session-btn" class="btn-primary">Create Room & Get Invite Link</button>
       </div>
 
       <!-- Host Waiting View -->
       <div id="view-waiting" class="hidden">
         <span class="badge"><span class="pulse-dot"></span> Waiting for Guest</span>
         <h1>Share Invite Link</h1>
-        <p class="sub">Room ID: <strong id="display-room-id" style="color:var(--gold);"></strong>. Share this link with 1 guest to start the call.</p>
+        <p class="sub">
+          Room ID: <strong id="display-room-id" style="color:var(--gold);"></strong><br />
+          Topic: <strong id="waiting-topic-name" style="color:#67e8f9;"></strong>
+        </p>
 
         <div class="invite-box">
           <input id="invite-link-input" type="text" readonly />
@@ -484,14 +595,26 @@
         </div>
 
         <div class="status-msg" id="waiting-status">Preparing your private audio room...</div>
-        <button type="button" class="btn-outline" onclick="goHome()">Cancel & Back to Home</button>
+        <button type="button" class="btn-outline" onclick="goHome()">Cancel & Back to Dashboard</button>
       </div>
 
       <!-- Live Call View -->
       <div id="view-call" class="hidden">
         <span class="badge live" id="call-badge"><span class="pulse-dot"></span> Connected</span>
         <h1>1-on-1 Voice Call</h1>
-        <p class="sub">Stereo capture: Your Mic (Left) + Caller Audio (Right)</p>
+
+        <!-- One-by-One Topic Prompt Card -->
+        <div id="prompt-card" class="prompt-card hidden">
+          <div class="prompt-header">
+            <span id="prompt-topic-title">Topic</span>
+            <span id="prompt-counter">1 / 5</span>
+          </div>
+          <div class="prompt-text" id="prompt-sentence"></div>
+          <div class="prompt-nav">
+            <button type="button" id="prev-prompt-btn" class="btn-outline">Previous</button>
+            <button type="button" id="next-prompt-btn" class="btn-primary">Next Sentence</button>
+          </div>
+        </div>
 
         <div class="timer-box">
           <div class="timer-label" id="timer-label">Recording Timer (Ready)</div>
@@ -510,18 +633,18 @@
 
         <button type="button" id="end-call-btn" class="btn-outline">End Call & Save</button>
 
-        <div class="status-msg" id="call-status">Connected! The timer will start as soon as you press Start Recording.</div>
+        <div class="status-msg" id="call-status">Connected! The timer starts when you press Start Recording.</div>
         <audio id="remote-audio" autoplay playsinline></audio>
       </div>
 
-      <!-- Call Completed / Summary View -->
+      <!-- Call Completed View -->
       <div id="view-done" class="hidden" style="text-align:center;">
-        <div class="success-icon" id="done-icon">&#10003;</div>
+        <div class="success-icon">&#10003;</div>
         <h1 id="done-title">Recording Saved!</h1>
-        <p class="sub" id="done-sub">Your audio recording has been uploaded successfully.</p>
+        <p class="sub" id="done-sub">Your stereo recording has been uploaded successfully.</p>
 
         <button type="button" id="download-btn" class="btn-gold hidden">Download Stereo Backup</button>
-        <button type="button" class="btn-primary" onclick="goHome()">Back to Home / New Call</button>
+        <button type="button" class="btn-primary" onclick="goHome()">Back to Dashboard</button>
       </div>
     </div>
   </div>
@@ -541,11 +664,19 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyeoAs3Jj_fgUAwfKMRKC5WHmpwFLC2tyHP9O0we4Yaes9TBY4xImMHuhekgc-mrOeL/exec';
+    const PROFILE_KEY = 'biswas_voice_user_profile_v1';
 
     const params = new URLSearchParams(window.location.search);
     const INITIAL_ROOM_ID = (params.get('room') || '').trim();
     const isGuest = Boolean(INITIAL_ROOM_ID);
     const role = isGuest ? 'guest' : 'host';
+
+    let userProfile = null;
+    let allTopics = [];
+    let selectedTopicName = '';
+    let activeSentences = [];
+    let sentenceIndex = 0;
+    let hostDisplayName = 'Host';
 
     let currentRoomId = INITIAL_ROOM_ID;
     let peer = null;
@@ -568,13 +699,44 @@
     let meterRaf = null;
 
     function showView(id) {
-      ['view-loading', 'view-blocked', 'view-form', 'view-waiting', 'view-call', 'view-done'].forEach(v => {
+      ['view-loading', 'view-blocked', 'view-login', 'view-dashboard', 'view-waiting', 'view-call', 'view-done'].forEach(v => {
         document.getElementById(v).classList.toggle('hidden', v !== id);
       });
     }
 
     function setUploadOverlay(visible) {
       document.getElementById('upload-overlay').classList.toggle('hidden', !visible);
+    }
+
+    function updateUserBar() {
+      const bar = document.getElementById('user-bar');
+      if (userProfile && userProfile.name) {
+        document.getElementById('ub-name').textContent = userProfile.name;
+        document.getElementById('ub-details').textContent =
+          userProfile.age + ' yrs • ' + userProfile.gender + ' • ' + userProfile.language;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function loadSavedProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function logoutUser() {
+      if (!confirm('Log out and clear your saved details from this device?')) return;
+      cleanupMedia();
+      localStorage.removeItem(PROFILE_KEY);
+      userProfile = null;
+      updateUserBar();
+      document.getElementById('login-form').reset();
+      showView('view-login');
     }
 
     function cleanupMedia() {
@@ -610,7 +772,86 @@
       return 'vcall-guest-' + roomId.replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
+    function renderPromptCard() {
+      const card = document.getElementById('prompt-card');
+      if (!activeSentences || activeSentences.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      document.getElementById('prompt-topic-title').textContent = selectedTopicName || 'Conversation Topic';
+      document.getElementById('prompt-counter').textContent = (sentenceIndex + 1) + ' / ' + activeSentences.length;
+      document.getElementById('prompt-sentence').textContent = activeSentences[sentenceIndex];
+      document.getElementById('prev-prompt-btn').disabled = sentenceIndex === 0;
+      document.getElementById('next-prompt-btn').disabled = sentenceIndex >= activeSentences.length - 1;
+    }
+
+    document.getElementById('prev-prompt-btn').addEventListener('click', () => {
+      if (sentenceIndex > 0) {
+        sentenceIndex--;
+        renderPromptCard();
+      }
+    });
+
+    document.getElementById('next-prompt-btn').addEventListener('click', () => {
+      if (sentenceIndex < activeSentences.length - 1) {
+        sentenceIndex++;
+        renderPromptCard();
+      }
+    });
+
+    async function fetchTopics() {
+      try {
+        const res = await apiPost({ action: 'getTopics' });
+        if (res.success && Array.isArray(res.topics)) {
+          allTopics = res.topics;
+        }
+      } catch (e) {}
+
+      const sel = document.getElementById('topic-select');
+      sel.innerHTML = '';
+      if (allTopics.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = 'General Conversation';
+        opt.textContent = 'General Conversation';
+        sel.appendChild(opt);
+        return;
+      }
+      allTopics.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.name;
+        opt.textContent = t.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function openDashboard() {
+      updateUserBar();
+      if (isGuest) {
+        document.getElementById('dash-badge').textContent = 'Guest Join';
+        document.getElementById('dash-title').textContent = 'Ready to Join Call';
+        document.getElementById('dash-sub').textContent =
+          'Joining ' + hostDisplayName + ' (Room ' + currentRoomId + ').';
+        document.getElementById('host-topic-group').classList.add('hidden');
+        document.getElementById('guest-topic-info').classList.remove('hidden');
+        document.getElementById('guest-topic-name').textContent = selectedTopicName || 'General Conversation';
+        document.getElementById('start-session-btn').textContent = 'Join & Connect Audio Call';
+      } else {
+        document.getElementById('dash-badge').textContent = 'Host Dashboard';
+        document.getElementById('dash-title').textContent = 'Start a Conversation';
+        document.getElementById('dash-sub').textContent =
+          'Pick a topic below before creating your private 1-on-1 room.';
+        document.getElementById('host-topic-group').classList.remove('hidden');
+        document.getElementById('guest-topic-info').classList.add('hidden');
+        document.getElementById('start-session-btn').textContent = 'Create Room & Get Invite Link';
+      }
+      showView('view-dashboard');
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      userProfile = loadSavedProfile();
+      updateUserBar();
+
       if (isGuest) {
         try {
           const res = await apiPost({ action: 'checkRoom', roomId: currentRoomId });
@@ -620,32 +861,51 @@
             showView('view-blocked');
             return;
           }
-          document.getElementById('role-badge').textContent = 'Guest Join';
-          document.getElementById('form-title').textContent = 'Join Voice Room';
-          document.getElementById('form-sub').textContent =
-            'Joining ' + (res.hostName || 'Host') + ' (' + currentRoomId + '). Enter your details below.';
-          document.getElementById('submit-btn').textContent = 'Join & Connect Audio Call';
-          showView('view-form');
+          hostDisplayName = res.hostName || 'Host';
+          selectedTopicName = res.topic || 'General Conversation';
+          activeSentences = Array.isArray(res.sentences) ? res.sentences : [];
         } catch (err) {
           document.getElementById('blocked-reason').textContent = 'Unable to verify room availability.';
           showView('view-blocked');
+          return;
         }
       } else {
-        showView('view-form');
+        await fetchTopics();
+      }
+
+      if (userProfile) {
+        openDashboard();
+      } else {
+        showView('view-login');
       }
     });
 
-    document.getElementById('meta-form').addEventListener('submit', async (e) => {
+    // Save first-time login profile
+    document.getElementById('login-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      btn.disabled = true;
-
-      const payload = {
+      userProfile = {
         name: document.getElementById('user-name').value.trim(),
         age: document.getElementById('user-age').value.trim(),
         gender: document.getElementById('user-gender').value,
         language: document.getElementById('user-language').value.trim()
       };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile));
+      } catch (err) {}
+      openDashboard();
+    });
+
+    // Start Host or Guest session
+    document.getElementById('start-session-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('start-session-btn');
+      btn.disabled = true;
+
+      if (!isGuest) {
+        selectedTopicName = document.getElementById('topic-select').value || 'General Conversation';
+        const matched = allTopics.find(t => t.name === selectedTopicName);
+        activeSentences = matched ? matched.sentences : [];
+        sentenceIndex = 0;
+      }
 
       try {
         localStream = await navigator.mediaDevices.getUserMedia({
@@ -663,7 +923,11 @@
 
       if (!isGuest) {
         try {
-          const res = await apiPost({ action: 'createRoom', ...payload });
+          const res = await apiPost({
+            action: 'createRoom',
+            ...userProfile,
+            topic: selectedTopicName
+          });
           if (!res.success) {
             alert('Could not create room: ' + (res.message || 'Unknown error'));
             btn.disabled = false;
@@ -674,6 +938,7 @@
           const inviteLink = basePageUrl + '?room=' + encodeURIComponent(currentRoomId);
 
           document.getElementById('display-room-id').textContent = currentRoomId;
+          document.getElementById('waiting-topic-name').textContent = selectedTopicName;
           document.getElementById('invite-link-input').value = inviteLink;
           showView('view-waiting');
           startHostPeer();
@@ -683,7 +948,12 @@
         }
       } else {
         try {
-          const res = await apiPost({ action: 'joinRoom', roomId: currentRoomId, ...payload });
+          const res = await apiPost({
+            action: 'joinRoom',
+            roomId: currentRoomId,
+            ...userProfile,
+            topic: selectedTopicName
+          });
           if (!res.success) {
             document.getElementById('blocked-reason').textContent =
               res.message || 'Room Full / Invite Link Expired';
@@ -691,6 +961,7 @@
             return;
           }
           showView('view-call');
+          renderPromptCard();
           document.getElementById('call-status').textContent = 'Connecting audio with host...';
           startGuestPeer();
         } catch (err) {
@@ -764,13 +1035,14 @@
     function onCallConnected(remoteStream) {
       remoteStreamRef = remoteStream;
       showView('view-call');
+      renderPromptCard();
       const remoteAudio = document.getElementById('remote-audio');
       remoteAudio.srcObject = remoteStream;
       startMicMeter(localStream);
       document.getElementById('call-timer').textContent = '00:00';
       document.getElementById('timer-label').textContent = 'Recording Timer (Ready)';
       document.getElementById('call-status').textContent =
-        'Both callers connected. Timer starts when you click Start Recording.';
+        'Both callers connected. Timer starts when you press Start Recording.';
     }
 
     function startRecordingTimer() {
@@ -819,8 +1091,8 @@
       const micSource = recAudioCtx.createMediaStreamSource(micStream);
       const remoteSource = recAudioCtx.createMediaStreamSource(remoteStream);
 
-      micSource.connect(merger, 0, 0);    // Left channel: local mic
-      remoteSource.connect(merger, 0, 1); // Right channel: remote caller
+      micSource.connect(merger, 0, 0);
+      remoteSource.connect(merger, 0, 1);
 
       merger.connect(dest);
       return dest.stream;
@@ -828,9 +1100,7 @@
 
     document.getElementById('start-rec-btn').addEventListener('click', () => startLocalRecording(true));
     document.getElementById('stop-rec-btn').addEventListener('click', () => stopLocalRecording(true));
-    document.getElementById('end-call-btn').addEventListener('click', () => {
-      handleCallEnded(true);
-    });
+    document.getElementById('end-call-btn').addEventListener('click', () => handleCallEnded(true));
 
     document.getElementById('download-btn').addEventListener('click', () => {
       if (!lastAudioBlob) return;
@@ -877,7 +1147,7 @@
       badge.innerHTML = '<span class="pulse-dot"></span> Recording';
       badge.className = 'badge rec';
       document.getElementById('call-status').textContent =
-        'Recording in progress. Press Stop Recording when finished.';
+        'Recording in progress. Use Next Sentence to keep the conversation flowing.';
 
       if (broadcast && dataConn && dataConn.open) {
         dataConn.send({ type: 'START_REC' });
@@ -930,7 +1200,7 @@
           if (res.success) {
             document.getElementById('done-title').textContent = 'Recording Saved!';
             document.getElementById('done-sub').textContent =
-              'Your stereo recording has been uploaded and saved safely. You can now return home or start a new call.';
+              'Your stereo recording has been uploaded successfully. You can return to the dashboard for a new call.';
           } else {
             document.getElementById('done-title').textContent = 'Upload Issue';
             document.getElementById('done-sub').textContent =
@@ -961,7 +1231,7 @@
         cleanupMedia();
         document.getElementById('done-title').textContent = 'Call Ended';
         document.getElementById('done-sub').textContent =
-          'No recording was active for this call. You can return home to start a new session.';
+          'No recording was active for this call. You can return to the dashboard to start a new session.';
         showView('view-done');
       }
     }
