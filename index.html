@@ -635,23 +635,23 @@
       <div id="view-dashboard" class="hidden">
         <span class="badge" id="dash-badge">Host Dashboard</span>
         <h1 id="dash-title">Start a Conversation</h1>
-        <p class="sub" id="dash-sub">Search and select a Topic or Script ID below before creating your room.</p>
+        <p class="sub" id="dash-sub">Search and select a Topic or Script below before creating your room.</p>
 
         <div id="host-topic-group">
-          <label for="topic-search">Search Topics / Script ID</label>
+          <label for="topic-search">Search Topics</label>
           <div class="topic-search-row">
-            <input id="topic-search" type="text" placeholder="Search by name, script ID, or number..." />
+            <input id="topic-search" type="text" placeholder="Search by name or number..." />
             <button type="button" class="btn-refresh" onclick="fetchTopics()">Reload</button>
           </div>
           <div id="topic-list" class="topic-list">
             <div style="padding:12px; color:var(--muted); font-size:0.85rem; text-align:center;">
-              Loading topics from Google Sheet...
+              Loading topics...
             </div>
           </div>
         </div>
 
         <div id="guest-topic-info" class="status-msg hidden" style="margin-top:4px; margin-bottom:12px;">
-          Selected Topic / Script: <strong id="guest-topic-name" style="color:var(--gold);"></strong>
+          Selected Topic: <strong id="guest-topic-name" style="color:var(--gold);"></strong>
         </div>
 
         <button type="button" id="start-session-btn" class="btn-primary">Create Room & Get Invite Link</button>
@@ -715,7 +715,7 @@
         <!-- Full Scrollable Script Section (for host:/guest: scripts) -->
         <div id="script-section" class="script-section hidden">
           <div class="script-section-header">
-            <span id="script-section-title">Full Script</span>
+            <span id="script-section-title">Conversation Script</span>
             <span id="script-role-badge">Your lines highlighted</span>
           </div>
           <div id="script-scroll" class="script-scroll"></div>
@@ -862,7 +862,6 @@
       return 'vcall-guest-' + roomId.replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
-    // Fetch topics with GET first, then POST fallback
     async function fetchTopics() {
       const listEl = document.getElementById('topic-list');
       listEl.innerHTML = '<div style="padding:12px; color:var(--muted); font-size:0.85rem; text-align:center;">Loading topics...</div>';
@@ -899,7 +898,7 @@
       listEl.innerHTML = '';
 
       if (allTopics.length === 0) {
-        listEl.innerHTML = '<div style="padding:12px; color:#fca5a5; font-size:0.83rem; text-align:center;">No topics loaded. Make sure Code.gs is deployed as a New version, then tap Reload.</div>';
+        listEl.innerHTML = '<div style="padding:12px; color:#fca5a5; font-size:0.83rem; text-align:center;">Unable to load topics right now. Please tap Reload.</div>';
         return;
       }
 
@@ -910,7 +909,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="padding:12px; color:var(--muted); font-size:0.84rem; text-align:center;">No matching topic or script ID found.</div>';
+        listEl.innerHTML = '<div style="padding:12px; color:var(--muted); font-size:0.84rem; text-align:center;">No matching topic found.</div>';
         return;
       }
 
@@ -942,7 +941,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Render either the Full Scrollable Script (highlighted by role) OR the 1-by-1 Prompt Card
     function renderConversationGuide() {
       const promptCard = document.getElementById('prompt-card');
       const scriptSection = document.getElementById('script-section');
@@ -950,7 +948,7 @@
       if (activeIsFullScript && activeFullScript) {
         promptCard.classList.add('hidden');
         scriptSection.classList.remove('hidden');
-        document.getElementById('script-section-title').textContent = selectedTopicName || 'Full Script';
+        document.getElementById('script-section-title').textContent = selectedTopicName || 'Conversation Script';
         document.getElementById('script-role-badge').textContent =
           role === 'host' ? 'Host lines highlighted' : 'Guest lines highlighted';
 
@@ -980,7 +978,6 @@
         return;
       }
 
-      // Fallback: regular 1-by-1 prompt sentences
       scriptSection.classList.add('hidden');
       if (!activeSentences || activeSentences.length === 0) {
         promptCard.classList.add('hidden');
@@ -1019,7 +1016,7 @@
         document.getElementById('dash-badge').textContent = 'Host Dashboard';
         document.getElementById('dash-title').textContent = 'Start a Conversation';
         document.getElementById('dash-sub').textContent =
-          'Search and select a Topic or Script ID below before creating your room.';
+          'Search and select a Topic or Script below before creating your room.';
         document.getElementById('host-topic-group').classList.remove('hidden');
         document.getElementById('guest-topic-info').classList.add('hidden');
         document.getElementById('start-session-btn').textContent = 'Create Room & Get Invite Link';
@@ -1097,7 +1094,7 @@
           }
         });
       } catch (err) {
-        alert('Microphone error: ' + err.name + ' - ' + err.message);
+        alert('Microphone access is required to continue. Please allow microphone permission in your browser.');
         btn.disabled = false;
         return;
       }
@@ -1110,7 +1107,7 @@
             topic: selectedTopicName
           });
           if (!res.success) {
-            alert('Could not create room: ' + (res.message || 'Unknown error'));
+            alert('Could not create room. Please try again.');
             btn.disabled = false;
             return;
           }
@@ -1124,7 +1121,7 @@
           showView('view-waiting');
           startHostPeer();
         } catch (err) {
-          alert('Error creating room: ' + err.message);
+          alert('Unable to create room right now. Please check your connection and try again.');
           btn.disabled = false;
         }
       } else {
@@ -1146,7 +1143,7 @@
           document.getElementById('call-status').textContent = 'Connecting audio with host...';
           startGuestPeer();
         } catch (err) {
-          alert('Error joining room: ' + err.message);
+          alert('Unable to join room right now. Please check your connection and try again.');
           btn.disabled = false;
         }
       }
@@ -1179,8 +1176,8 @@
         call.on('stream', remoteStream => onCallConnected(remoteStream));
         call.on('close', () => handleCallEnded(false));
       });
-      peer.on('error', err => {
-        document.getElementById('waiting-status').textContent = 'Connection error: ' + err.message;
+      peer.on('error', () => {
+        document.getElementById('waiting-status').textContent = 'Connection issue. Please refresh or retry.';
       });
     }
 
@@ -1195,8 +1192,8 @@
         mediaCall.on('stream', remoteStream => onCallConnected(remoteStream));
         mediaCall.on('close', () => handleCallEnded(false));
       });
-      peer.on('error', err => {
-        document.getElementById('call-status').textContent = 'Connection error: ' + err.message;
+      peer.on('error', () => {
+        document.getElementById('call-status').textContent = 'Connection issue. Please check your network.';
       });
     }
 
