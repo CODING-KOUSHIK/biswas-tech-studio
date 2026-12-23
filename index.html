@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d1f" />
   <title>Biswas Tech — 1-on-1 Voice Studio</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
@@ -24,71 +25,95 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background:
-        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(250, 204, 21, 0.08), transparent 35%),
+        radial-gradient(circle at 12% 12%, rgba(6, 182, 212, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 88%, rgba(250, 204, 21, 0.1), transparent 40%),
         var(--bg-deep);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 18px;
+      justify-content: flex-start;
+      padding: 14px 12px 28px;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
+      margin: auto 0;
     }
 
+    /* Branded Header with Logo */
     .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      padding: 0 4px;
+      padding: 4px 2px;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
 
     .brand-name {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.4px;
     }
 
     .brand-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
       color: var(--gold);
       background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      padding: 3px 9px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       position: relative;
-      overflow: hidden;
     }
 
     .card::before {
@@ -98,6 +123,7 @@
       left: 0;
       right: 0;
       height: 3px;
+      border-radius: 20px 20px 0 0;
       background: linear-gradient(90deg, var(--cyan), var(--gold));
     }
 
@@ -110,41 +136,41 @@
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 16px;
+      gap: 10px;
     }
 
-    .user-meta { font-size: 0.84rem; line-height: 1.35; }
+    .user-meta { font-size: 0.86rem; line-height: 1.35; }
     .user-meta strong { color: #fff; display: block; }
     .user-meta span { color: var(--muted); font-size: 0.76rem; }
 
     .btn-logout {
       width: auto;
       margin: 0;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 9px;
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
       cursor: pointer;
+      white-space: nowrap;
     }
-
-    .btn-logout:hover { background: rgba(239, 68, 68, 0.28); }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       background: rgba(6, 182, 212, 0.15);
       color: #67e8f9;
       border: 1px solid rgba(6, 182, 212, 0.35);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .badge.live {
@@ -172,8 +198,8 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    h1 { font-size: 1.42rem; font-weight: 700; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.89rem; line-height: 1.45; margin-bottom: 16px; }
+    h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 5px; }
+    .sub { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 16px; }
 
     label {
       display: block;
@@ -185,12 +211,12 @@
 
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 16px; /* Prevents iOS auto-zoom on focus */
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -200,15 +226,16 @@
       box-shadow: 0 0 0 3px var(--cyan-glow);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     button {
       width: 100%;
-      margin-top: 16px;
-      padding: 12px 16px;
+      min-height: 48px;
+      margin-top: 14px;
+      padding: 13px 16px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.94rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.2s ease;
@@ -226,61 +253,123 @@
       border: 1px solid var(--border);
       margin-top: 10px;
     }
-    .btn-outline:hover:not(:disabled) { border-color: var(--cyan); color: #ffffff; }
     .btn-gold { background: var(--gold); color: #060d1f; margin-top: 12px; }
 
-    /* Searchable Topic List */
-    .topic-search-row {
+    /* Searchable Dropdown Component */
+    .dropdown-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .dropdown-trigger {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      margin-top: 0;
+    }
+
+    .dropdown-trigger.open {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-glow);
+    }
+
+    .dropdown-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .dropdown-arrow {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .dropdown-trigger.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #0a142d;
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      padding: 10px;
+      z-index: 50;
+    }
+
+    .dropdown-search-row {
       display: flex;
       gap: 8px;
-      align-items: center;
       margin-bottom: 8px;
     }
-    .topic-search-row input { flex: 1; }
+
+    .dropdown-search-row input {
+      padding: 10px 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      flex: 1;
+    }
+
     .btn-refresh {
       width: auto;
+      min-height: 42px;
       margin: 0;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      background: var(--bg-input);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      background: var(--bg-card);
       border: 1px solid var(--border);
       color: #67e8f9;
       border-radius: 10px;
       white-space: nowrap;
     }
 
-    .topic-list {
+    .dropdown-list {
       max-height: 220px;
       overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg-input);
-      padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .topic-item {
-      padding: 10px 12px;
-      border-radius: 9px;
+      padding: 11px 12px;
+      border-radius: 10px;
       border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.03);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: background 0.15s, border-color 0.15s;
     }
 
-    .topic-item:hover {
-      background: rgba(6, 182, 212, 0.08);
-      border-color: rgba(6, 182, 212, 0.35);
+    .topic-item:active {
+      background: rgba(6, 182, 212, 0.22);
     }
 
     .topic-item.selected {
-      background: rgba(6, 182, 212, 0.18);
+      background: rgba(6, 182, 212, 0.2);
       border-color: var(--cyan);
     }
 
@@ -288,22 +377,24 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: #f8fafc;
+      line-height: 1.3;
     }
 
     .topic-item-idx {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--gold);
       margin-right: 6px;
     }
 
     .topic-pill {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 7px;
       border-radius: 999px;
       white-space: nowrap;
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .topic-pill.script {
@@ -319,8 +410,8 @@
     }
 
     .invite-box { display: flex; gap: 8px; margin-top: 10px; }
-    .invite-box input { flex: 1; font-size: 0.82rem; }
-    .invite-box button { width: auto; margin-top: 0; padding: 10px 14px; white-space: nowrap; font-size: 0.84rem; }
+    .invite-box input { flex: 1; font-size: 0.85rem; padding: 11px 12px; }
+    .invite-box button { width: auto; min-height: 44px; margin-top: 0; padding: 10px 14px; white-space: nowrap; font-size: 0.84rem; }
 
     /* One-by-One Prompt Card */
     .prompt-card {
@@ -328,7 +419,7 @@
       border: 1px solid rgba(6, 182, 212, 0.35);
       border-radius: 14px;
       padding: 14px;
-      margin: 12px 0;
+      margin-top: 14px;
     }
 
     .prompt-header {
@@ -339,20 +430,20 @@
       font-weight: 700;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       margin-bottom: 8px;
     }
 
     .prompt-text {
       font-size: 1rem;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #ffffff;
-      min-height: 46px;
+      min-height: 48px;
     }
 
     .prompt-nav { display: flex; gap: 8px; margin-top: 10px; }
-    .prompt-nav button { margin-top: 0; padding: 8px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .prompt-nav button { margin-top: 0; min-height: 44px; font-size: 0.86rem; }
 
     /* Scrollable Full Script Section with Role Highlighting */
     .script-section {
@@ -367,29 +458,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 10px 12px;
       background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold);
+      gap: 8px;
     }
 
     .script-scroll {
-      max-height: 300px;
+      max-height: 320px;
       overflow-y: auto;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      -webkit-overflow-scrolling: touch;
       scroll-behavior: smooth;
     }
 
     .script-line {
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.94rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.55;
       border-left: 3px solid transparent;
       background: rgba(255, 255, 255, 0.025);
       color: #94a3b8;
@@ -416,7 +509,7 @@
       font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       padding: 2px 6px;
       border-radius: 6px;
       margin-right: 6px;
@@ -432,7 +525,7 @@
 
     .timer-box {
       text-align: center;
-      padding: 14px 0 10px;
+      padding: 12px 0 10px;
       margin: 8px 0 12px;
       border-radius: 14px;
       background: var(--bg-input);
@@ -440,7 +533,7 @@
     }
 
     .timer-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--muted);
@@ -476,11 +569,11 @@
 
     .status-msg {
       margin-top: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
       line-height: 1.4;
     }
@@ -501,19 +594,19 @@
 
     .upload-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 32px 24px;
+      padding: 30px 22px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .spinner-ring {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 20px;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 18px;
       border-radius: 50%;
       border: 4px solid rgba(6, 182, 212, 0.18);
       border-top-color: var(--cyan);
@@ -545,7 +638,7 @@
       100% { transform: translateX(250%); }
     }
 
-    .keep-on-note { font-size: 0.79rem; color: var(--gold); font-weight: 600; margin-top: 8px; }
+    .keep-on-note { font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-top: 8px; }
 
     .success-icon {
       width: 64px;
@@ -564,10 +657,14 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Branded Header with Logo -->
     <div class="brand-bar">
-      <div class="brand-name">
-        <span class="brand-dot"></span>
-        Biswas Tech Voice Studio
+      <div class="brand-left">
+        <img src="logo.png" alt="Biswas Tech" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-name">Biswas Tech</span>
+          <span class="brand-sub">Voice Studio</span>
+        </div>
       </div>
       <div class="brand-tag">1-on-1 Stereo</div>
     </div>
@@ -583,7 +680,7 @@
       </div>
 
       <!-- Loading View -->
-      <div id="view-loading" style="text-align:center; padding: 20px 0;">
+      <div id="view-loading" style="text-align:center; padding: 24px 0;">
         <div class="spinner-ring" style="width:46px; height:46px; margin-bottom:14px;"></div>
         <h1 style="font-size:1.15rem;">Loading...</h1>
         <p class="sub" style="margin-bottom:0;">Preparing your session.</p>
@@ -631,21 +728,30 @@
         </form>
       </div>
 
-      <!-- Dashboard / Searchable Topic & Script Picker -->
+      <!-- Dashboard / Searchable Topic Dropdown -->
       <div id="view-dashboard" class="hidden">
         <span class="badge" id="dash-badge">Host Dashboard</span>
         <h1 id="dash-title">Start a Conversation</h1>
-        <p class="sub" id="dash-sub">Search and select a Topic or Script below before creating your room.</p>
+        <p class="sub" id="dash-sub">Select a topic below before creating your private room.</p>
 
         <div id="host-topic-group">
-          <label for="topic-search">Search Topics</label>
-          <div class="topic-search-row">
-            <input id="topic-search" type="text" placeholder="Search by name or number..." />
-            <button type="button" class="btn-refresh" onclick="fetchTopics()">Reload</button>
-          </div>
-          <div id="topic-list" class="topic-list">
-            <div style="padding:12px; color:var(--muted); font-size:0.85rem; text-align:center;">
-              Loading topics...
+          <label>Select Topic</label>
+          <div class="dropdown-wrap" id="topic-dropdown-wrap">
+            <button type="button" class="dropdown-trigger" id="dropdown-trigger">
+              <span class="dropdown-trigger-text" id="dropdown-selected-text">Loading topics...</span>
+              <span class="dropdown-arrow">&#9662;</span>
+            </button>
+
+            <div class="dropdown-panel hidden" id="dropdown-panel">
+              <div class="dropdown-search-row">
+                <input id="topic-search" type="text" placeholder="Search topic or number..." autocomplete="off" />
+                <button type="button" class="btn-refresh" onclick="fetchTopics()">Reload</button>
+              </div>
+              <div id="topic-list" class="dropdown-list">
+                <div style="padding:12px; color:var(--muted); font-size:0.85rem; text-align:center;">
+                  Loading topics...
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -699,7 +805,7 @@
 
         <div class="status-msg" id="call-status">Connected! The timer starts when you press Start Recording.</div>
 
-        <!-- One-by-One Prompt Card (for regular sentence-based topics) -->
+        <!-- One-by-One Prompt Card -->
         <div id="prompt-card" class="prompt-card hidden">
           <div class="prompt-header">
             <span id="prompt-topic-title">Topic</span>
@@ -712,7 +818,7 @@
           </div>
         </div>
 
-        <!-- Full Scrollable Script Section (for host:/guest: scripts) -->
+        <!-- Full Scrollable Script Section -->
         <div id="script-section" class="script-section hidden">
           <div class="script-section-header">
             <span id="script-section-title">Conversation Script</span>
@@ -781,6 +887,7 @@
     let lastAudioExt = 'webm';
     let isRecording = false;
     let hasUploaded = false;
+    let wakeLock = null;
 
     let timerInterval = null;
     let secondsElapsed = 0;
@@ -796,6 +903,21 @@
 
     function setUploadOverlay(visible) {
       document.getElementById('upload-overlay').classList.toggle('hidden', !visible);
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
     }
 
     function updateUserBar() {
@@ -830,6 +952,7 @@
     }
 
     function cleanupMedia() {
+      releaseWakeLock();
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
       if (mediaCall) { try { mediaCall.close(); } catch (e) {} mediaCall = null; }
@@ -862,6 +985,38 @@
       return 'vcall-guest-' + roomId.replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
+    // Searchable Dropdown Toggle Controls
+    const dropdownTrigger = document.getElementById('dropdown-trigger');
+    const dropdownPanel = document.getElementById('dropdown-panel');
+    const dropdownSelectedText = document.getElementById('dropdown-selected-text');
+    const dropdownWrap = document.getElementById('topic-dropdown-wrap');
+
+    function openDropdown() {
+      dropdownPanel.classList.remove('hidden');
+      dropdownTrigger.classList.add('open');
+      setTimeout(() => document.getElementById('topic-search').focus(), 50);
+    }
+
+    function closeDropdown() {
+      dropdownPanel.classList.add('hidden');
+      dropdownTrigger.classList.remove('open');
+    }
+
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dropdownPanel.classList.contains('hidden')) {
+        openDropdown();
+      } else {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (dropdownWrap && !dropdownWrap.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
     async function fetchTopics() {
       const listEl = document.getElementById('topic-list');
       listEl.innerHTML = '<div style="padding:12px; color:var(--muted); font-size:0.85rem; text-align:center;">Loading topics...</div>';
@@ -888,6 +1043,9 @@
       if (allTopics.length > 0 && !selectedTopicObj) {
         selectedTopicObj = allTopics[0];
         selectedTopicName = allTopics[0].name;
+        dropdownSelectedText.textContent = '#' + selectedTopicObj.index + ' — ' + selectedTopicObj.name;
+      } else if (allTopics.length === 0) {
+        dropdownSelectedText.textContent = 'Select a topic';
       }
       renderTopicList();
     }
@@ -924,10 +1082,14 @@
             ${t.isFullScript ? 'Script' : 'Prompts'}
           </span>
         `;
-        item.addEventListener('click', () => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
           selectedTopicObj = t;
           selectedTopicName = t.name;
+          dropdownSelectedText.textContent = '#' + t.index + ' — ' + t.name;
+          document.getElementById('topic-search').value = '';
           renderTopicList();
+          closeDropdown(); // Automatically vanish dropdown on selection
         });
         listEl.appendChild(item);
       });
@@ -1016,7 +1178,7 @@
         document.getElementById('dash-badge').textContent = 'Host Dashboard';
         document.getElementById('dash-title').textContent = 'Start a Conversation';
         document.getElementById('dash-sub').textContent =
-          'Search and select a Topic or Script below before creating your room.';
+          'Select a topic below before creating your private room.';
         document.getElementById('host-topic-group').classList.remove('hidden');
         document.getElementById('guest-topic-info').classList.add('hidden');
         document.getElementById('start-session-btn').textContent = 'Create Room & Get Invite Link';
@@ -1216,6 +1378,7 @@
       renderConversationGuide();
       const remoteAudio = document.getElementById('remote-audio');
       remoteAudio.srcObject = remoteStream;
+      remoteAudio.play().catch(() => {});
       startMicMeter(localStream);
       document.getElementById('call-timer').textContent = '00:00';
       document.getElementById('timer-label').textContent = 'Recording Timer (Ready)';
@@ -1261,6 +1424,9 @@
 
     function createStereoStream(micStream, remoteStream) {
       recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (recAudioCtx.state === 'suspended') {
+        recAudioCtx.resume().catch(() => {});
+      }
       const dest = recAudioCtx.createMediaStreamDestination();
       dest.channelCount = 2;
       dest.channelCountMode = 'explicit';
@@ -1274,6 +1440,21 @@
 
       merger.connect(dest);
       return dest.stream;
+    }
+
+    function pickBestMimeType() {
+      const types = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus'
+      ];
+      for (const t of types) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) {
+          return t;
+        }
+      }
+      return '';
     }
 
     document.getElementById('start-rec-btn').addEventListener('click', () => startLocalRecording(true));
@@ -1295,14 +1476,12 @@
     function startLocalRecording(broadcast) {
       if (isRecording || !localStream || !remoteStreamRef) return;
       recordedChunks = [];
+      requestWakeLock();
 
       const stereoStream = createStereoStream(localStream, remoteStreamRef);
       const options = { audioBitsPerSecond: 96000 };
-      if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-        options.mimeType = 'audio/webm;codecs=opus';
-      } else if (MediaRecorder.isTypeSupported('audio/webm')) {
-        options.mimeType = 'audio/webm';
-      }
+      const mime = pickBestMimeType();
+      if (mime) options.mimeType = mime;
 
       mediaRecorder = new MediaRecorder(stereoStream, options);
       mediaRecorder.ondataavailable = e => {
@@ -1314,7 +1493,7 @@
         }
         uploadLocalAudio();
       };
-      mediaRecorder.start();
+      mediaRecorder.start(1000); // Emit chunks every second for mobile stability
 
       isRecording = true;
       startRecordingTimer();
@@ -1337,6 +1516,7 @@
     function stopLocalRecording(broadcast) {
       if (!isRecording || !mediaRecorder) return;
       isRecording = false;
+      releaseWakeLock();
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       document.getElementById('start-rec-btn').disabled = true;
       document.getElementById('stop-rec-btn').disabled = true;
@@ -1359,7 +1539,10 @@
       hasUploaded = true;
 
       const mimeType = mediaRecorder.mimeType || 'audio/webm';
-      lastAudioExt = mimeType.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+      if (mimeType.indexOf('mp4') !== -1) lastAudioExt = 'm4a';
+      else if (mimeType.indexOf('ogg') !== -1) lastAudioExt = 'ogg';
+      else lastAudioExt = 'webm';
+
       lastAudioBlob = new Blob(recordedChunks, { type: mimeType });
       document.getElementById('download-btn').classList.remove('hidden');
 
